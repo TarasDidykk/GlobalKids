@@ -324,7 +324,8 @@ h1,h2,h3,.btn,.mini,.lbl,.tr,.cr span{font-family:'Fredoka','Rubik',sans-serif}
 .sr .sic{font-size:1.8rem}.sr .stt{flex:1}
 .mv{width:2.6rem;height:2.4rem;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 3px 0 var(--ink);font-size:1.1rem}
 @media(max-width:900px){.mb{grid-template-columns:1fr}}
-</style>
+.typ{display:flex;flex-direction:column;gap:.7rem;height:100%;padding:1rem;background:#fff}.typ textarea{flex:1;min-height:0;width:100%;resize:none;border:3px solid var(--ink);border-radius:18px;padding:1rem 1.2rem;font:700 2rem/1.4 'Rubik',sans-serif;background:#fffdf5}.typr{display:flex;justify-content:space-between;align-items:center}.cnt{font:800 1.5rem 'Rubik',sans-serif;opacity:.6}.hint{display:flex;gap:.6rem;flex-wrap:wrap}.hint span{padding:.3em .9em;border:3px solid var(--ink);border-radius:999px;font-weight:800;background:#fff;opacity:.6}.hint span.on{background:#b7e8a5;opacity:1}
+.how{display:flex;flex-direction:column;gap:.7rem}.hq{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;background:#fff}.hq.okr{background:#dff5d2}.hq .ic{font-size:2.6rem;min-width:5rem;text-align:center}.hq p{flex:1;font-size:1.25rem;font-weight:800}.hb{display:flex;gap:.6rem}.hbtn{display:flex;flex-direction:column;align-items:center;min-width:6rem;padding:.4rem .6rem;font-size:2rem;border:3px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink)}.hbtn small{font-size:.9rem;font-weight:800}.hbtn.good{background:#b7e8a5}</style>
 </head>
 <body>
 <header id="top">
@@ -394,8 +395,8 @@ function startScreen() {
 }
 
 const STATIONS = [
-  { id: 1, ic: '🔎', t: 'Інформація в мережі', d: 'Розділ 1: браузер, приватне й публічне, пошук', g: () => g1() },
-  { id: 2, ic: '⌨️', t: 'Клавіші та пристрої', d: 'Розділ 2: гарячі клавіші, QR, пристрої', g: () => g2() },
+  { id: 1, ic: '🔎', t: 'Інформація в мережі', d: 'Розділ 1: як шукати, приватне й публічне, пошук', g: () => g1() },
+  { id: 2, ic: '⌨️', t: 'Друкуємо', d: 'Розділ 2: друкуємо речення', g: () => g2() },
   { id: 3, ic: '🤖', t: 'Робот-виконавець', d: 'Розділ 3: алгоритм і виправлення помилок', g: () => g3() },
   { id: 4, ic: '🎨', t: 'Paint і документ', d: 'Розділ 2: малюнок і документ у Word', g: () => g4() }
 ];
@@ -449,12 +450,22 @@ function g1() {
   let errors = 0, tries = 0; const log = [];
   const bad = (m, t) => { errors++; log.push(t); g.say(m, 'bad'); };
   function browser() {
-    const P = [{ id: 'addr', t: 'Де в браузері пишуть адресу сайту? Торкнись цього місця.' }, { id: 'back', t: 'Знайди кнопку «Назад» — вона повертає на попередню сторінку.' }, { id: 'reload', t: 'Знайди кнопку «Оновити сторінку» (кружечок зі стрілкою).' }, { id: 'close', t: 'Яка кнопка закриває вікно браузера?' }];
-    g.stage.innerHTML = `<div class="chrome stk"><div class="bar br"><button class="bb" data-id="back" aria-label="назад">◀</button><button class="bb" data-id="fwd" aria-label="вперед">▶</button><button class="bb" data-id="reload" aria-label="оновити">⟳</button><div class="url" data-id="addr">🔒 https://lisova-shkola.ua</div><button class="bb" data-id="tab" aria-label="нова вкладка">＋</button><button class="bb red" data-id="close" aria-label="закрити">✕</button></div><div class="pg"><h2 class="bp">🌲 Лісова школа</h2><p class="bp2">Це вікно браузера: програми для подорожей Інтернетом.</p></div></div>`;
-    let i = 0; g.say(P[0].t);
-    g.stage.querySelectorAll('[data-id]').forEach(b => b.onclick = () => {
-      tries++; if (b.dataset.id === P[i].id) { b.classList.add('hit'); g.say('Правильно!', 'ok'); i++; if (i === P.length) setTimeout(priv, 1000); else setTimeout(() => g.say(P[i].t), 700); }
-      else { shk(b); bad('Не те місце. Прочитай завдання ще раз.', 'браузер:' + P[i].id); }
+    g.say('🔎 Як краще шукати? Обери спосіб для кожної справи.');
+    const Q = [
+      { ic: '🌿❓', t: 'Знайшов дивну рослину. Яка вона?', ok: 'ph', why: '📷 Фото допоможе: можна шукати за картинкою' },
+      { ic: '🧤🍪', t: 'Руки в тісті. Хочеш спитати про рецепт', ok: 'mic', why: '🎤 Голосом: руки зайняті' },
+      { ic: '🐻📚', t: 'Треба знайти, чим харчується ведмідь', ok: 'tx', why: '⌨️ Напиши ключові слова' }];
+    const M = [{ id: 'mic', ic: '🎤', n: 'голосом' }, { id: 'ph', ic: '📷', n: 'за фото' }, { id: 'tx', ic: '⌨️', n: 'словами' }];
+    g.stage.innerHTML = '<div class="how"></div>'; let n = 0;
+    Q.forEach(q => {
+      const r = el('div', 'hq stk', `<span class="ic">${q.ic}</span><p>${q.t}</p><div class="hb"></div>`);
+      M.forEach(m => { const b = el('button', 'hbtn', `${m.ic}<small>${m.n}</small>`);
+        b.onclick = () => {
+          if (r.dataset.done) return; tries++;
+          if (m.id === q.ok) { r.dataset.done = 1; r.classList.add('okr'); b.classList.add('good'); n++; g.say('✅ ' + q.why, 'ok'); if (n === Q.length) setTimeout(priv, 1400); }
+          else { errors++; log.push('спосіб:' + q.ok + '→' + m.id); shk(r); g.say('❌ Подумай: що зручніше?', 'bad'); }
+        }; $('.hb', r).append(b); });
+      $('.how', g.stage).append(r);
     });
   }
   function priv() {
@@ -505,60 +516,35 @@ function g1() {
   browser();
 }
 
-/* ===== СТАНЦІЯ 2 · Розділ 2: гарячі клавіші, QR, пристрої (уроки 4, 24–26) ===== */
+/* ===== СТАНЦІЯ 2 · Розділ 2: друкуємо текст (уроки 13–16) ===== */
 function g2() {
-  const g = shell('Клавіші та пристрої');
-  let errors = 0, tries = 0; const log = [];
-  function keys() {
-    const S = [{ id: 'c', ic: '📋', t: 'Скопіювати виділене' }, { id: 'v', ic: '📌', t: 'Вставити скопійоване' }, { id: 'z', ic: '↩️', t: 'Скасувати останню дію' }, { id: 's', ic: '💾', t: 'Зберегти документ' }];
-    const T = [{ id: 'c', n: 'Ctrl + C' }, { id: 'v', n: 'Ctrl + V' }, { id: 'z', n: 'Ctrl + Z' }, { id: 's', n: 'Ctrl + S' }];
-    g.say('Гарячі клавіші — це швидкі команди. Перетягни кожну комбінацію до її дії.');
-    g.stage.innerHTML = '<div class="sits four"></div><div class="tray stk"></div>';
-    S.forEach(s => $('.sits', g.stage).append(el('div', 'slot stk', `<span class="ic">${s.ic}</span><p>${s.t}</p><div class="hole" data-id="${s.id}"></div>`)));
-    let n = 0;
-    shuffle(T).forEach(t => {
-      const k = el('div', 'tok keytok', `⌨️<small>${t.n}</small>`);
-      dragger(k, '.slot', (slot, back) => {
-        const hole = $('.hole', slot); if (hole.children.length) { back(); return; } tries++;
-        if (hole.dataset.id === t.id) { k.classList.add('inz'); k.onpointerdown = null; k.style.transform = ''; hole.append(k); slot.classList.add('full'); n++; g.say('Правильно!', 'ok'); if (n === S.length) setTimeout(press, 1000); }
-        else { errors++; log.push(t.n + '→' + hole.dataset.id); shk(slot); g.say('Ні, ця комбінація робить інше. Подумай: C — copy (копіювати), V — вставити, Z — скасувати, S — save (зберегти).', 'bad'); back(); }
-      });
-      $('.tray', g.stage).append(k);
+  const g = shell('Друкуємо');
+  const T = ['🦊 Напиши про лісову тварину', '🏠 Напиши про свій дім', '🍎 Напиши про улюблену їжу'];
+  let i = 0, rounds = [], t0 = 0, first = 0;
+  function round() {
+    g.say(T[i] + '. Одне речення.');
+    g.stage.innerHTML = '<div class="typ stk"><div class="hint"><span id="h1">🔠 Велика літера</span><span id="h2">⚫ Крапка в кінці</span><span id="h3">🔤 Три слова</span></div><textarea id="tx" maxlength="200" spellcheck="false" placeholder="✍️ …" aria-label="Друкуй тут"></textarea><div class="typr"><span class="cnt" id="cnt">0</span><button class="btn" id="fin" disabled>✔ Готово</button></div></div>';
+    const tx = $('#tx', g.stage), fin = $('#fin', g.stage); first = 0;
+    const chk = v => { v = v.trim(); return { cap: /^[А-ЯІЇЄҐA-Z]/.test(v), dot: /[.!?]$/.test(v), w: v.split(/\s+/).filter(Boolean).length >= 3 }; };
+    tx.addEventListener('input', () => {
+      if (!first) first = Date.now(); const c = chk(tx.value);
+      $('#h1', g.stage).classList.toggle('on', c.cap); $('#h2', g.stage).classList.toggle('on', c.dot); $('#h3', g.stage).classList.toggle('on', c.w);
+      $('#cnt', g.stage).textContent = tx.value.length; fin.disabled = tx.value.trim().length < 3;
     });
-  }
-  function press() {
-    const P = [{ code: 'KeyC', n: 'Ctrl + C', t: 'скопіювати' }, { code: 'KeyV', n: 'Ctrl + V', t: 'вставити' }, { code: 'KeyZ', n: 'Ctrl + Z', t: 'скасувати' }, { code: 'KeyS', n: 'Ctrl + S', t: 'зберегти' }];
-    let i = 0;
-    g.stage.innerHTML = '<div class="kb stk"><div class="kbt"></div><div class="kbk"><span class="kc">Ctrl</span><span>+</span><span class="kc" id="kl">?</span></div><p class="kbh">Натисни ці клавіші на справжній клавіатурі разом: спочатку Ctrl, потім літеру.</p><div class="kbd" id="kbd"></div></div>';
-    const upd = () => { $('.kbt', g.stage).textContent = `Натисни, щоб ${P[i].t}: ${P[i].n}`; $('#kl', g.stage).textContent = P[i].n.slice(-1); $('#kbd', g.stage).textContent = '●'.repeat(i) + '○'.repeat(P.length - i); g.say(`Натисни ${P[i].n} — так ми ${P[i].t}.`); };
-    upd();
-    const h = e => {
-      if (!document.body.contains($('.kb'))) { document.removeEventListener('keydown', h, true); return; }
-      if (e.key === 'Control' || e.key === 'Shift' || e.key === 'Alt' || e.key === 'Meta') return;
-      e.preventDefault(); tries++;
-      if (e.ctrlKey && e.code === P[i].code) { g.say('Є!', 'ok'); i++; if (i === P.length) { document.removeEventListener('keydown', h, true); setTimeout(devices, 1000); } else upd(); }
-      else { errors++; log.push('клавіша:' + P[i].n); g.say(e.ctrlKey ? 'Ctrl є, але літера інша.' : 'Тримай Ctrl і натисни літеру.', 'bad'); }
+    setTimeout(() => tx.focus(), 200);
+    fin.onclick = async () => {
+      const v = tx.value.trim(), c = chk(v);
+      rounds.push({ n: v.length, cap: c.cap, dot: c.dot, w: c.w, secs: first ? Math.max(1, Math.round((Date.now() - first) / 1000)) : 0 });
+      if (!(c.cap && c.dot && c.w) && !fin.dataset.warn) { fin.dataset.warn = 1; g.say('🔠 велика літера, ⚫ крапка. Виправ або натисни ще раз', 'bad'); return; }
+      g.say('✅ Чудово!', 'ok'); await sleep(900); i++;
+      if (i < T.length) round();
+      else {
+        const miss = rounds.reduce((a, r) => a + (r.cap ? 0 : 1) + (r.dot ? 0 : 1), 0);
+        g.end(2, { ok: true, errors: miss, tries: rounds.length, detail: rounds.map((r, k) => `р${k + 1}:знаків${r.n},велика${r.cap ? 'так' : 'ні'},крапка${r.dot ? 'так' : 'ні'},${r.secs}с`).join(';') });
+      }
     };
-    document.addEventListener('keydown', h, true);
   }
-  function devices() {
-    const S = [{ id: 'mic', ic: '🗣️', t: 'Спитати в пошуку голосом' }, { id: 'cam', ic: '🔳', t: 'Прочитати QR-код' }, { id: 'prn', ic: '📄', t: 'Надрукувати листівку на папері' }, { id: 'mouse', ic: '🎨', t: 'Малювати й клікати в Paint' }];
-    const T = [{ id: 'mic', ic: '🎤', n: 'мікрофон' }, { id: 'cam', ic: '📱', n: 'камера телефона' }, { id: 'prn', ic: '🖨️', n: 'принтер' }, { id: 'mouse', ic: '🖱️', n: 'миша' }];
-    g.say('Який пристрій потрібен для кожної справи? Перетягни пристрій до справи.');
-    g.stage.innerHTML = '<div class="sits four"></div><div class="tray stk"></div>';
-    S.forEach(s => $('.sits', g.stage).append(el('div', 'slot stk', `<span class="ic">${s.ic}</span><p>${s.t}</p><div class="hole" data-id="${s.id}"></div>`)));
-    let n = 0;
-    shuffle(T).forEach(t => {
-      const k = el('div', 'tok', `${t.ic}<small>${t.n}</small>`);
-      dragger(k, '.slot', (slot, back) => {
-        const hole = $('.hole', slot); if (hole.children.length) { back(); return; } tries++;
-        if (hole.dataset.id === t.id) { k.classList.add('inz'); k.onpointerdown = null; k.style.transform = ''; hole.append(k); slot.classList.add('full'); n++; g.say('Правильно!', 'ok'); if (n === S.length) setTimeout(() => g.end(2, { ok: true, errors, tries, detail: log.join(',') }), 1000); }
-        else { errors++; log.push(t.id + '→' + hole.dataset.id); shk(slot); g.say('Ні, цей пристрій тут не допоможе. Подумай, для чого він потрібен.', 'bad'); back(); }
-      });
-      $('.tray', g.stage).append(k);
-    });
-  }
-  keys();
+  round();
 }
 
 /* ===== СТАНЦІЯ 3 · Розділ 3: алгоритми й виконавець (уроки 28–30, 33) ===== */
