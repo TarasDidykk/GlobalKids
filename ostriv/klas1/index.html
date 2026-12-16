@@ -136,7 +136,7 @@ main>section{flex:1;min-height:0;display:flex;flex-direction:column}
 .nums button{font-size:1.15rem;padding:.7em .3em}
 .map{justify-content:center}
 .map h2{font-size:1.5rem;margin:0 0 1rem}
-.cards{grid-template-columns:repeat(4,1fr);gap:1rem}
+.cards{grid-template-columns:repeat(5,1fr);gap:.8rem}.card:nth-child(5){background:#c9b6f2;transform:rotate(-1deg)}.card h3{font-size:1.15rem}
 .card{min-height:0;height:min(46vh,300px);padding:1rem}
 .card .ic{font-size:2.8rem}.card h3{font-size:1.25rem}.card p{font-size:.95rem}
 .card .go{margin-top:auto;align-self:flex-start;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:.2em .9em;font-family:'Rubik',sans-serif}
@@ -179,12 +179,12 @@ main>section{flex:1;min-height:0;display:flex;flex-direction:column}
 main,#top{max-width:1300px}
 svg.cv{height:calc(100dvh - 285px);width:auto;max-width:100%;aspect-ratio:600/380;margin:0 auto;flex:none}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.nums{grid-template-columns:repeat(3,1fr)}.sits{grid-template-columns:repeat(3,1fr)}.rob-wrap{grid-template-columns:1fr}.grid{width:min(80vw,45vh)}}
-.res{flex-direction:row!important;align-items:center;gap:1rem!important;padding:.8rem 1.2rem!important}.res .ri{font-style:normal;font-size:2.6rem;min-width:5rem;text-align:center}.res b{font-size:1.3rem}.fi{font-size:5rem;text-align:center}.card p{font-size:1.8rem;letter-spacing:.2rem}.coach p{font-size:1.5rem}.lbl{font-size:1.15rem}</style>
+.res{flex-direction:row!important;align-items:center;gap:1rem!important;padding:.8rem 1.2rem!important}.res .ri{font-style:normal;font-size:2.6rem;min-width:5rem;text-align:center}.res b{font-size:1.3rem}.fi{font-size:5rem;text-align:center}.card p{font-size:1.8rem;letter-spacing:.2rem}.coach p{font-size:1.5rem}.lbl{font-size:1.15rem}.typ{display:flex;flex-direction:column;gap:.8rem;height:100%;padding:1rem;background:#fff}.typ textarea{flex:1;min-height:0;width:100%;resize:none;border:3px solid var(--ink);border-radius:18px;padding:1rem 1.2rem;font:700 2rem/1.4 'Rubik',sans-serif;background:#fffdf5}.typr{display:flex;justify-content:space-between;align-items:center}.cnt{font:800 1.6rem 'Rubik',sans-serif;opacity:.6}</style>
 </head>
 <body>
 <header id="top">
   <div class="logo">Цифровий острів · 1 клас</div>
-  <div id="who"><span id="test" hidden>тестовий режим: результати нікуди не надсилаються</span><span id="num"></span><span id="stars"><span>🔎</span><span>💻</span><span>🤖</span><span>🎨</span></span></div>
+  <div id="who"><span id="test" hidden>тестовий режим: результати нікуди не надсилаються</span><span id="num"></span><span id="stars"><span>🔎</span><span>💻</span><span>🤖</span><span>🎨</span><span>⌨️</span></span></div>
 </header>
 <main id="app"></main>
 <script>
@@ -252,7 +252,8 @@ const STATIONS = [
   { id: 1, ic: '🔎', t: 'Знайди в мережі', d: '🦔 🐧 ✕ 🛡️', g: () => g1() },
   { id: 2, ic: '💻', t: 'Який пристрій?', d: '📱 🖨️ 🎧 → ?', g: () => g2() },
   { id: 3, ic: '🤖', t: 'Робот-помічник', d: '➡️ ⬆️ → ⭐', g: () => g3() },
-  { id: 4, ic: '🎨', t: 'Майстерня малюнків', d: '🏠 🌳 🎨', g: () => g4() }
+  { id: 4, ic: '🎨', t: 'Майстерня малюнків', d: '🏠 🌳 🎨', g: () => g4() },
+  { id: 5, ic: '⌨️', t: 'Друкуємо', d: '✍️ A Б В', g: () => g5() }
 ];
 function mapScreen() {
   paintStars();
@@ -539,6 +540,22 @@ function g4() {
   };
   $('#skip', g.stage).onclick = () => { g.say('➡️ Далі'); next(false); };
   task();
+}
+
+/* ===== ГРА 5: вільне друкування ===== */
+function g5() {
+  const g = shell('Друкуємо');
+  g.say('⌨️ Друкуй що хочеш!');
+  g.stage.innerHTML = '<div class="typ stk"><textarea id="tx" maxlength="400" spellcheck="false" placeholder="✍️ …" aria-label="Друкуй тут"></textarea><div class="typr"><span class="cnt" id="cnt">0</span><button class="btn" id="fin" disabled>✔ Готово</button></div></div>';
+  const tx = $('#tx', g.stage), fin = $('#fin', g.stage), cnt = $('#cnt', g.stage);
+  let first = 0;
+  tx.addEventListener('input', () => { if (!first) first = Date.now(); cnt.textContent = tx.value.length; fin.disabled = tx.value.trim().length < 3; });
+  setTimeout(() => tx.focus(), 200);
+  fin.onclick = () => {
+    const n = tx.value.trim().length, words = tx.value.trim().split(/\s+/).filter(Boolean).length;
+    const typing = first ? Math.max(1, Math.round((Date.now() - first) / 1000)) : 0;
+    g.end(5, { ok: true, errors: 0, tries: n, detail: `знаків:${n},слів:${words},друк:${typing}с` });
+  };
 }
 
 startScreen();
