@@ -119,7 +119,7 @@ main{max-width:980px;margin:0 auto;padding:0 1rem 3rem}
 .pal{display:flex;gap:.4rem;flex-wrap:wrap;padding:.4rem .6rem;background:#fff}
 .pal button{width:2.2rem;height:2.2rem;border-radius:50%;border:3px solid var(--ink)}
 .pal button.sel{outline:4px solid var(--tom);outline-offset:2px}
-svg.cv{width:100%;height:auto;touch-action:none;cursor:crosshair;display:block;background:#fff}
+svg.cv{user-select:none;-webkit-user-select:none;width:100%;height:auto;touch-action:none;cursor:crosshair;display:block;background:#fff}
 
 /* ===== один екран без прокрутки ===== */
 html,body{height:100%;overflow:hidden}
@@ -191,7 +191,7 @@ svg.cv{height:calc(100dvh - 285px);width:auto;max-width:100%;aspect-ratio:600/38
 "use strict";
 /* ===== налаштування ===== */
 const CLS = 1;                 // клас
-const ENDPOINT = '';           // адреса Google Apps Script (веб-застосунок). Порожньо = тестовий режим
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPNXclKxAikogB4JUV6UMosslisHFRAelaDA-m2cg79cA2yz7jBIQPkdf1-RInxDBjKQ/exec';           // адреса Google Apps Script (веб-застосунок). Порожньо = тестовий режим
 const VER = '1.0';
 const PUPILS = ["Винник Поліна","Гайдай Максим","Ган Єва","Голенко Надія","Гулька Дмитро","Дідик Артем","Козловська Емілія","Лило Дем’ян","Первов Марк","Попович Захар","Синюк Матей","Троян Данило","Хіміч Катерина","Чопик Злата"];
 
@@ -502,8 +502,9 @@ function g4() {
     if (o.k === 'circ') { n.setAttribute('cx', o.x + o.w / 2); n.setAttribute('cy', o.y + o.h / 2); n.setAttribute('rx', o.w / 2); n.setAttribute('ry', o.h / 2); }
     if (o.k === 'tri') n.setAttribute('points', `${o.x + o.w / 2},${o.y} ${o.x},${o.y + o.h} ${o.x + o.w},${o.y + o.h}`);
   }
+  svg.addEventListener('dragstart', e => e.preventDefault()); svg.addEventListener('selectstart', e => e.preventDefault());
   svg.onpointerdown = e => {
-    const p = pt(e);
+    e.preventDefault(); const p = pt(e);
     if (tool === 'fill') { const n = e.target.closest && e.target.closest('[data-i]'); const o = n && objs[+n.dataset.i]; if (o && o.k !== 'pen') { o.fill = color; n.setAttribute('fill', color); } return; }
     svg.setPointerCapture(e.pointerId);
     if (tool === 'pen') {
@@ -520,7 +521,7 @@ function g4() {
     if (cur.k === 'pen') { cur.pts.push(`${p.x},${p.y}`); cur.node.setAttribute('points', cur.pts.join(' ')); return; }
     cur.x = Math.min(cur.sx, p.x); cur.y = Math.min(cur.sy, p.y); cur.w = Math.abs(p.x - cur.sx); cur.h = Math.abs(p.y - cur.sy); geom(cur);
   };
-  svg.onpointerup = () => {
+  svg.onpointercancel = svg.onpointerup = () => {
     if (!cur) return; const o = cur; cur = null;
     if (o.k !== 'pen' && (o.w < 14 || o.h < 14)) { o.node.remove(); return; }
     o.node.dataset.i = objs.length; objs.push(o);
