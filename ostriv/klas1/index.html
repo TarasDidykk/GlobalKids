@@ -179,7 +179,7 @@ main>section{flex:1;min-height:0;display:flex;flex-direction:column}
 main,#top{max-width:1300px}
 svg.cv{height:calc(100dvh - 285px);width:auto;max-width:100%;aspect-ratio:600/380;margin:0 auto;flex:none}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.nums{grid-template-columns:repeat(3,1fr)}.sits{grid-template-columns:repeat(3,1fr)}.rob-wrap{grid-template-columns:1fr}.grid{width:min(80vw,45vh)}}
-</style>
+.res{flex-direction:row!important;align-items:center;gap:1rem!important;padding:.8rem 1.2rem!important}.res .ri{font-style:normal;font-size:2.6rem;min-width:5rem;text-align:center}.res b{font-size:1.3rem}.fi{font-size:5rem;text-align:center}.card p{font-size:1.8rem;letter-spacing:.2rem}.coach p{font-size:1.5rem}.lbl{font-size:1.15rem}</style>
 </head>
 <body>
 <header id="top">
@@ -239,7 +239,7 @@ function paintStars() { [...$('#stars').children].forEach((s, i) => s.classList.
 function startScreen() {
   pupil = null; $('#num').textContent = '';
   Object.keys(done).forEach(k => delete done[k]); paintStars();
-  const w = el('section', 'start', '<h1>Цифровий острів</h1><p class="sub">👇 Знайди своє прізвище і торкнись його</p><div class="nums"></div>');
+  const w = el('section', 'start', '<h1>Цифровий острів</h1><p class="sub">👇 Торкнись свого прізвища</p><div class="nums"></div>');
   PUPILS.forEach(n => {
     const b = el('button', '', ''); b.textContent = n;
     b.onclick = () => { pupil = n; $('#num').textContent = n; send({ st: 0, ok: true, detail: 'start' }); mapScreen(); };
@@ -249,16 +249,16 @@ function startScreen() {
 }
 
 const STATIONS = [
-  { id: 1, ic: '🔎', t: 'Знайди в мережі', d: 'Знайди потрібну сторінку й не потрап у пастку', g: () => g1() },
-  { id: 2, ic: '💻', t: 'Який пристрій?', d: 'Підбери пристрій до кожної справи', g: () => g2() },
-  { id: 3, ic: '🤖', t: 'Робот-помічник', d: 'Склади програму зі стрілок', g: () => g3() },
-  { id: 4, ic: '🎨', t: 'Майстерня малюнків', d: 'Намалюй картинку з фігур', g: () => g4() }
+  { id: 1, ic: '🔎', t: 'Знайди в мережі', d: '🦔 🐧 ✕ 🛡️', g: () => g1() },
+  { id: 2, ic: '💻', t: 'Який пристрій?', d: '📱 🖨️ 🎧 → ?', g: () => g2() },
+  { id: 3, ic: '🤖', t: 'Робот-помічник', d: '➡️ ⬆️ → ⭐', g: () => g3() },
+  { id: 4, ic: '🎨', t: 'Майстерня малюнків', d: '🏠 🌳 🎨', g: () => g4() }
 ];
 function mapScreen() {
   paintStars();
-  const w = el('section', 'map', '<h2>Обери гру — натисни на картку 👇</h2><div class="cards"></div>');
+  const w = el('section', 'map', '<h2>👇 Обери гру</h2><div class="cards"></div>');
   STATIONS.forEach(s => {
-    const c = el('button', 'card' + (done[s.id] ? ' done' : ''), `<span class="badge">⭐</span><span class="ic">${s.ic}</span><h3>${s.t}</h3><p>${s.d}</p><span class="go">Грати ▶</span>`);
+    const c = el('button', 'card' + (done[s.id] ? ' done' : ''), `<span class="badge">⭐</span><span class="ic">${s.ic}</span><h3>${s.t}</h3><p>${s.d}</p><span class="go">▶ Грати</span>`);
     c.onclick = s.g; $('.cards', w).append(c);
   });
   if (STATIONS.every(s => done[s.id])) w.append(el('div', 'fin stk', '🎉 Усі зірки зібрано! Ти молодець!<br><button class="btn" id="again" style="margin-left:1rem">Наступний учень</button>'));
@@ -289,14 +289,14 @@ function g1() {
   const g = shell('Знайди в мережі');
   let errors = 0, tries = 0; const log = [];
   const R = [
-    { q: 'їжаки що їдять', task: 'Знайди сторінку, де розповідають, що їдять їжаки 🦔', hits: [
-      { t: 'Їжаки: чим вони харчуються', s: 'Їжаки люблять жуків, равликів і черв’яків.', ok: 1 },
-      { t: 'Розмальовка «Їжачок»', s: 'Роздрукуй і розфарбуй.' },
-      { t: 'Купити м’яку іграшку їжачка', s: 'Знижка! Поклади в кошик.' }] },
-    { q: 'де живуть пінгвіни', task: 'Дізнайся, де живуть пінгвіни 🐧', hits: [
-      { t: 'Пінгвін — мультик онлайн', s: 'Дивись безкоштовно!' },
-      { t: 'Де живуть пінгвіни: холодний південь', s: 'Більшість пінгвінів живе біля Антарктиди, де дуже холодно.', ok: 1 },
-      { t: 'Гра «Пінгвін» для телефону', s: 'Завантаж і грай.' }] }
+    { q: 'їжак їсть', task: '🦔 Що їсть їжак? Знайди сторінку', hits: [
+      { ic: '🐛🐌', t: 'Їжак їсть жуків і равликів', s: 'Це про їжу їжака', ok: 1 },
+      { ic: '🖍️', t: 'Розмальовка «Їжачок»', s: 'Тільки розфарбувати' },
+      { ic: '🛒', t: 'Купити іграшку', s: 'Це магазин' }] },
+    { q: 'де живуть пінгвіни', task: '🐧 Де живе пінгвін? Знайди сторінку', hits: [
+      { ic: '📺', t: 'Мультик «Пінгвін»', s: 'Це мультик' },
+      { ic: '🧊❄️', t: 'Пінгвіни живуть там, де холодно', s: 'Це про життя пінгвінів', ok: 1 },
+      { ic: '📱', t: 'Гра «Пінгвін»', s: 'Це гра' }] }
   ];
   let ri = 0;
   const frame = (url, inner) => { g.stage.innerHTML = `<div class="chrome stk"><div class="bar"><i></i><i></i><i></i><div class="url">${url}</div></div>${inner}</div>`; };
@@ -304,39 +304,39 @@ function g1() {
     const r = R[ri]; g.say(r.task);
     frame('🔍 ' + r.q, '<div class="pg list"></div>');
     shuffle(r.hits).forEach(h => {
-      const b = el('button', 'res stk', `<b>${h.t}</b><span>${h.s}</span>`);
+      const b = el('button', 'res stk', `<i class="ri">${h.ic}</i><b>${h.t}</b>`);
       b.onclick = () => {
         tries++;
         if (h.ok) {
-          frame('📄 ' + h.t, `<div class="pg"><div class="found"><h3>${h.t}</h3><p>${h.s}</p><button class="btn" id="go">Знайшов!</button></div></div>`);
-          g.say('Так! Це саме та сторінка.', 'ok');
+          frame('📄 ' + h.t, `<div class="pg"><div class="found"><div class="fi">${h.ic}</div><h3>${h.t}</h3><button class="btn" id="go">✔ Знайшов!</button></div></div>`);
+          g.say('✅ Так!', 'ok');
           $('#go').onclick = () => { ri++; ri < R.length ? search() : popup(); };
-        } else { errors++; log.push('пошук' + (ri + 1) + ':промах'); b.classList.add('no', 'shake'); g.say('Ця сторінка про інше. Прочитай завдання ще раз.', 'bad'); }
+        } else { errors++; log.push('пошук' + (ri + 1) + ':промах'); b.classList.add('no', 'shake'); g.say('❌ Не те. Ще раз!', 'bad'); }
       };
       $('.list', g.stage).append(b);
     });
   }
   function popup() {
-    g.say('Ти граєш у гру, і раптом вискочило вікно! Що робити?');
-    frame('🎮 весела-гра.укр', '<div class="pg"><div class="tiles"><span>🐸</span><span>🚗</span><span>🧩</span><span>🎈</span></div><div class="ad"><button class="x" aria-label="Закрити">✕</button><h3>🎁 Ти виграв планшет!</h3><button class="grab">ЗАБРАТИ ЗАРАЗ</button></div></div>');
-    $('.grab', g.stage).onclick = () => { errors++; log.push('реклама:клік'); const ad = $('.ad', g.stage); ad.classList.add('shake'); setTimeout(() => ad.classList.remove('shake'), 450); g.say('Ой! Це реклама-пастка. Знайди маленький хрестик ✕ і закрий вікно.', 'bad'); };
-    $('.x', g.stage).onclick = async () => { $('.ad', g.stage).remove(); g.say('Молодець! Незнайоме вікно з подарунком закриваємо хрестиком.', 'ok'); await sleep(1800); chat(); };
+    g.say('🎁 Вискочило вікно! Що робити?');
+    frame('🎮 весела-гра.укр', '<div class="pg"><div class="tiles"><span>🐸</span><span>🚗</span><span>🧩</span><span>🎈</span></div><div class="ad"><button class="x" aria-label="Закрити">✕</button><h3>🎁 📱</h3><button class="grab">ЗАБРАТИ</button></div></div>');
+    $('.grab', g.stage).onclick = () => { errors++; log.push('реклама:клік'); const ad = $('.ad', g.stage); ad.classList.add('shake'); setTimeout(() => ad.classList.remove('shake'), 450); g.say('⚠️ Пастка! Закрий хрестиком ✕', 'bad'); };
+    $('.x', g.stage).onclick = async () => { $('.ad', g.stage).remove(); g.say('✅ Так! Закрити ✕', 'ok'); await sleep(1800); chat(); };
   }
   function chat() {
-    g.say('Тобі написала незнайома людина. Що зробиш?');
-    g.stage.innerHTML = '<div class="chat stk"><div class="msgs"><div class="m">Привіт! Я твій новий друг 🙂 Де ти живеш? Надішли своє фото!</div></div><div class="opts"></div></div>';
+    g.say('👤 Пише незнайомець. Що робити?');
+    g.stage.innerHTML = '<div class="chat stk"><div class="msgs"><div class="m">👋 🙂 Де ти живеш? 📷 Надішли фото!</div></div><div class="opts"></div></div>';
     const msgs = $('.msgs', g.stage);
-    [{ t: '🏠 Написати свою адресу', bad: 'Адресу незнайомцям казати не можна!' },
-     { t: '📷 Надіслати своє фото', bad: 'Фото незнайомцям не надсилаємо!' },
-     { t: '🧑‍🏫 Не відповідати й сказати дорослому', ok: 1 }].forEach(o => {
+    [{ t: '🏠 Сказати адресу', bad: '🚫 Адресу не кажемо!' },
+     { t: '📷 Надіслати фото', bad: '🚫 Фото не шлемо!' },
+     { t: '🧑‍🏫 Покликати дорослого', ok: 1 }].forEach(o => {
       const b = el('button', '', o.t);
       b.onclick = async () => {
         msgs.append(el('div', 'm me', o.t));
         if (o.ok) {
-          b.classList.add('good'); msgs.append(el('div', 'm sys', 'Дорослий допоможе заблокувати незнайомця.'));
-          g.say('Правильно! Незнайомцям нічого не пишемо — кличемо дорослого.', 'ok');
+          b.classList.add('good'); msgs.append(el('div', 'm sys', '🧑‍🏫 👍'));
+          g.say('✅ Так! Кличемо дорослого', 'ok');
           await sleep(1800); g.end(1, { ok: true, errors, tries, detail: log.join(',') });
-        } else { errors++; log.push('чат:' + o.t.slice(0, 2)); msgs.append(el('div', 'm sys', o.bad)); g.say(o.bad + ' Спробуй ще раз.', 'bad'); }
+        } else { errors++; log.push('чат:' + o.t.slice(0, 2)); msgs.append(el('div', 'm sys', o.bad)); g.say(o.bad, 'bad'); }
       };
       $('.opts', g.stage).append(b);
     });
@@ -349,15 +349,15 @@ function g2() {
   const g = shell('Який пристрій?');
   let errors = 0, placed = 0; const log = [];
   const S = [
-    { id: 'phone', ic: '👵', t: 'Подзвонити бабусі' },
-    { id: 'printer', ic: '🖼️', t: 'Надрукувати малюнок на папері' },
-    { id: 'head', ic: '🎵', t: 'Слухати музику тихо, щоб нікому не заважати' },
-    { id: 'pc', ic: '📝', t: 'Набрати текст і працювати з програмами' },
-    { id: 'proj', ic: '🏫', t: 'Показати презентацію всьому класу' }];
+    { id: 'phone', ic: '👵', t: 'Подзвонити' },
+    { id: 'printer', ic: '🖼️', t: 'Друкувати' },
+    { id: 'head', ic: '🎵', t: 'Слухати тихо' },
+    { id: 'pc', ic: '📝', t: 'Писати текст' },
+    { id: 'proj', ic: '🏫', t: 'Показати класу' }];
   const T = [
     { id: 'phone', ic: '📱', n: 'смартфон' }, { id: 'printer', ic: '🖨️', n: 'принтер' }, { id: 'head', ic: '🎧', n: 'навушники' },
     { id: 'pc', ic: '💻', n: 'комп’ютер' }, { id: 'proj', ic: '📽️', n: 'проєктор' }, { id: 'watch', ic: '⌚', n: 'годинник' }];
-  g.say('Перетягни пристрій до тієї справи, для якої він потрібен. Один пристрій тут зайвий!');
+  g.say('👆 Перетягни пристрій до справи. Один зайвий!');
   g.stage.innerHTML = '<div class="sits"></div><div class="tray stk"></div>';
   S.forEach(s => $('.sits', g.stage).append(el('div', 'slot stk', `<span class="ic">${s.ic}</span><p>${s.t}</p><div class="hole" data-id="${s.id}"></div>`)));
   shuffle(T).forEach(t => {
@@ -382,11 +382,11 @@ function g2() {
       if (!hole || hole.children.length) { back(); return; }
       if (hole.dataset.id === k.dataset.id) {
         k.style.transform = ''; k.classList.add('placed'); hole.append(k); hole.parentElement.classList.add('full'); placed++;
-        g.say('Правильно!', 'ok');
-        if (placed === S.length) { g.say('Усе вдалося! Годинник тут справді зайвий.', 'ok'); setTimeout(() => g.end(2, { ok: true, errors, tries: placed + errors, detail: log.join(',') }), 900); }
+        g.say('✅', 'ok');
+        if (placed === S.length) { g.say('✅ Усе! ⌚ зайвий', 'ok'); setTimeout(() => g.end(2, { ok: true, errors, tries: placed + errors, detail: log.join(',') }), 900); }
       } else {
         errors++; log.push(k.dataset.id + '→' + hole.dataset.id); hole.parentElement.classList.add('shake'); setTimeout(() => hole.parentElement.classList.remove('shake'), 450);
-        g.say('Ні, цей пристрій тут не підходить. Подумай, для чого він потрібен.', 'bad'); back();
+        g.say('❌ Не той. Ще раз!', 'bad'); back();
       }
     };
     $('.tray', g.stage).append(k);
@@ -403,10 +403,10 @@ function g3() {
   const D = { u: [0, -1, '⬆️'], d: [0, 1, '⬇️'], l: [-1, 0, '⬅️'], r: [1, 0, '➡️'] };
   const stat = LV.map(() => ({ tries: 0, bumps: 0 }));
   let li = 0, prog = [], busy = false, map, start, hasCoin, got;
-  g.stage.innerHTML = `<div class="rob-wrap"><div class="grid" id="grid"></div><div class="panel"><div class="lvl hd" id="lvl"></div><div class="lbl">1️⃣ Натискай стрілки — так ти складаєш програму:</div><div class="prog stk" id="prog"></div>
-    <div class="keys"><button class="u" data-k="u">⬆️<small>вгору</small></button><button class="l" data-k="l">⬅️<small>вліво</small></button><button class="d" data-k="d">⬇️<small>вниз</small></button><button class="r" data-k="r">➡️<small>вправо</small></button></div>
-    <div class="lbl">2️⃣ Коли програма готова — запусти робота:</div>
-    <div class="row"><button class="btn" id="run">▶ Запустити</button><button class="btn" id="del" style="background:#fff">⌫ Стерти останню</button><button class="btn" id="clr" style="background:#fff">🗑 Стерти все</button></div></div></div>`;
+  g.stage.innerHTML = `<div class="rob-wrap"><div class="grid" id="grid"></div><div class="panel"><div class="lvl hd" id="lvl"></div><div class="lbl">1️⃣ Натискай стрілки:</div><div class="prog stk" id="prog"></div>
+    <div class="keys"><button class="u" data-k="u">⬆️</button><button class="l" data-k="l">⬅️</button><button class="d" data-k="d">⬇️</button><button class="r" data-k="r">➡️</button></div>
+    <div class="lbl">2️⃣ Потім:</div>
+    <div class="row"><button class="btn" id="run">▶ Запустити</button><button class="btn" id="del" style="background:#fff">⌫ Назад</button><button class="btn" id="clr" style="background:#fff">🗑 Все</button></div></div></div>`;
   const grid = $('#grid', g.stage), progEl = $('#prog', g.stage);
   const rob = el('div', 'rob', '🤖');
   const setRob = (x, y) => { rob.style.left = x * 20 + '%'; rob.style.top = y * 20 + '%'; };
@@ -421,7 +421,7 @@ function g3() {
     }));
     grid.append(rob); setRob(...start);
     $('#lvl', g.stage).textContent = `Рівень ${li + 1} з ${LV.length}`;
-    g.say(hasCoin ? 'Збери монетку 🪙 і приведи робота до зірки ⭐. Каменів 🪨 не проходимо!' : li ? 'Обійди камені 🪨 і дійди до зірки ⭐' : 'Склади програму зі стрілок, щоб робот дійшов до зірки ⭐, і натисни «Запустити».');
+    g.say(hasCoin ? '🪙 Збери монетку, потім ⭐' : li ? '🪨 Обійди камені. Дійди до ⭐' : '🤖 Доведи робота до ⭐');
   }
   g.stage.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (!busy && prog.length < 12) { prog.push(b.dataset.k); drawProg(); } });
   $('#del', g.stage).onclick = () => { if (!busy) { prog.pop(); drawProg(); } };
@@ -433,7 +433,7 @@ function g3() {
       drawProg(i); await sleep(420);
       const [dx, dy] = D[prog[i]]; const nx = x + dx, ny = y + dy;
       if (nx < 0 || ny < 0 || nx > 4 || ny > 4 || map[ny][nx] === '#') {
-        st.bumps++; rob.classList.add('bump'); g.say('Бум! Там перешкода. Подивись на програму і виправ її.', 'bad');
+        st.bumps++; rob.classList.add('bump'); g.say('💥 Бум! Виправ стрілки', 'bad');
         await sleep(700); rob.classList.remove('bump'); setRob(...start); drawProg(); busy = false; return;
       }
       x = nx; y = ny; setRob(x, y);
@@ -442,11 +442,11 @@ function g3() {
     drawProg(); await sleep(350);
     const atStar = map[y][x] === 'S';
     if (atStar && (!hasCoin || got)) {
-      g.say('Супер! Робот дійшов!', 'ok'); await sleep(1100); li++;
+      g.say('✅ Супер!', 'ok'); await sleep(1100); li++;
       if (li < LV.length) { load(); busy = false; }
       else g.end(3, { ok: true, errors: stat.reduce((a, s) => a + s.bumps, 0), tries: stat.reduce((a, s) => a + s.tries, 0), detail: stat.map((s, i) => `р${i + 1}:${s.tries}/${s.bumps}`).join(',') });
     } else {
-      g.say(atStar && hasCoin ? 'Ти забув зібрати монетку 🪙. Спробуй ще.' : 'Робот зупинився не там. Подивись на програму й виправ її.', 'bad');
+      g.say(atStar && hasCoin ? '🪙 Забув монетку! Ще раз' : '❌ Не дійшов. Ще раз!', 'bad');
       await sleep(900); setRob(...start); busy = false;
     }
   };
@@ -464,24 +464,24 @@ function g4() {
   const shapes = k => objs.filter(o => o.k === k);
   const white = c => !c || c === '#ffffff';
   const TASKS = [
-    { n: 'Будиночок', t: 'Намалюй будиночок: квадрат — це стіни, трикутник — дах. Розфарбуй їх різними кольорами 🎨', chk() {
+    { n: 'Будиночок', t: '🏠 Квадрат + трикутник. Розфарбуй 🎨', chk() {
       const R = shapes('rect'), Tr = shapes('tri');
-      if (!R.length) return 'Ще немає квадрата для стін. Обери ▭ і намалюй.';
-      if (!Tr.length) return 'Ще немає трикутника для даху. Обери △.';
+      if (!R.length) return '▭ Намалюй квадрат';
+      if (!Tr.length) return '△ Намалюй трикутник';
       const p = R.flatMap(r => Tr.map(t => [r, t])).find(([r, t]) => Math.abs(cx(t) - cx(r)) <= r.w * .6 && t.y + t.h <= r.y + 30 && t.y + t.h >= r.y - 40);
-      if (!p) return 'Дах має бути зверху на стінах. Спробуй ще.';
-      if (white(p[0].fill) || white(p[1].fill)) return 'Розфарбуй і стіни, і дах: обери колір, потім 🪣 і торкнись фігури.';
-      if (p[0].fill === p[1].fill) return 'Зроби дах і стіни різного кольору.';
+      if (!p) return '⬆️ Дах зверху на квадраті';
+      if (white(p[0].fill) || white(p[1].fill)) return '🎨 → 🪣 → торкнись фігури';
+      if (p[0].fill === p[1].fill) return '🎨 Різні кольори!';
       return '';
     } },
-    { n: 'Дерево', t: 'Намалюй дерево: коричневий прямокутник — стовбур, а над ним зелене коло — крона 🌳', chk() {
+    { n: 'Дерево', t: '🌳 Коричневий стовбур + зелене коло', chk() {
       const R = shapes('rect'), C = shapes('circ');
-      if (!R.length) return 'Ще немає стовбура. Обери ▭ і намалюй його.';
-      if (!C.length) return 'Ще немає крони. Обери ◯.';
+      if (!R.length) return '▭ Намалюй стовбур';
+      if (!C.length) return '◯ Намалюй крону';
       const p = R.flatMap(r => C.map(c => [r, c])).find(([r, c]) => Math.abs(cx(c) - cx(r)) <= Math.max(c.w, r.w) / 2 && c.y + c.h <= r.y + 45);
-      if (!p) return 'Крона має бути над стовбуром.';
-      if (p[0].fill !== BR) return 'Стовбур має бути коричневий: обери коричневий колір і 🪣.';
-      if (p[1].fill !== GR) return 'Крона має бути зелена: обери зелений колір і 🪣.';
+      if (!p) return '⬆️ Крона над стовбуром';
+      if (p[0].fill !== BR) return '🟤 Стовбур коричневий: 🎨 → 🪣';
+      if (p[1].fill !== GR) return '🟢 Крона зелена: 🎨 → 🪣';
       return '';
     } }];
   const log = [];
@@ -490,7 +490,7 @@ function g4() {
   [['pen', '✏️', 'олівець'], ['rect', '▭', 'квадрат'], ['tri', '△', 'трикутник'], ['circ', '◯', 'коло'], ['fill', '🪣', 'зафарбувати']].forEach(([k, i, n]) => {
     const b = el('button', 't' + (k === tool ? ' sel' : ''), `<span>${i}</span>${n}`); b.onclick = () => { tool = k; tools.querySelectorAll('.t').forEach(x => x.classList.toggle('sel', x === b)); }; tools.append(b);
   });
-  const pal = el('div', 'pal stk'); pal.append(el('span', 'pl', 'Колір:'));
+  const pal = el('div', 'pal stk'); pal.append(el('span', 'pl', '🎨'));
   COL.forEach(c => { const b = el('button', c === color ? 'sel' : ''); b.style.background = c; b.setAttribute('aria-label', 'колір'); b.onclick = () => { color = c; pal.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); }; pal.append(b); });
   tools.append(pal);
   const und = el('button', 't', '<span>↩</span>відмінити'); und.onclick = () => { const o = objs.pop(); if (o) o.node.remove(); }; tools.append(und);
@@ -526,7 +526,7 @@ function g4() {
     if (o.k !== 'pen' && (o.w < 14 || o.h < 14)) { o.node.remove(); return; }
     o.node.dataset.i = objs.length; objs.push(o);
   };
-  function task() { const T = TASKS[taskI]; g.say(`Картинка ${taskI + 1} з ${TASKS.length}. ${T.t}`); fails = 0; $('#skip', g.stage).hidden = true; while (objs.length) objs.pop().node.remove(); }
+  function task() { const T = TASKS[taskI]; g.say(`${taskI + 1}/${TASKS.length} ${T.t}`); fails = 0; $('#skip', g.stage).hidden = true; while (objs.length) objs.pop().node.remove(); }
   const next = async (okFlag) => {
     log.push(`${TASKS[taskI].n}:${okFlag ? 'ок' : 'пропуск'}/${fails + (okFlag ? 1 : 0)}`); taskI++;
     if (taskI < TASKS.length) { await sleep(1400); task(); }
@@ -534,10 +534,10 @@ function g4() {
   };
   $('#ok', g.stage).onclick = () => {
     const msg = TASKS[taskI].chk();
-    if (!msg) { g.say('Чудово! Гарна картинка!', 'ok'); next(true); }
+    if (!msg) { g.say('✅ Чудово!', 'ok'); next(true); }
     else { fails++; g.say(msg, 'bad'); if (fails >= 3) $('#skip', g.stage).hidden = false; }
   };
-  $('#skip', g.stage).onclick = () => { g.say('Гаразд, йдемо далі.'); next(false); };
+  $('#skip', g.stage).onclick = () => { g.say('➡️ Далі'); next(false); };
   task();
 }
 
