@@ -466,7 +466,7 @@ function mapScreen() {
     const c = el('button', 'card' + (done[s.id] ? ' done' : ''), `<span class="badge">⭐</span><span class="ic">${s.ic}</span><h3>${s.t}</h3><p>${s.d}</p><span class="go">Грати ▶</span>`);
     c.onclick = s.g; $('.cards', w).append(c);
   });
-  const p2 = el('button', 'btn p2btn', '🎈 Частина 2 — розваги <small>(без зірок)</small>'); p2.onclick = part2Screen; w.append(p2);
+  const p2 = el('button', 'btn p2btn', '🔒 Частина 2 — розваги <small>(потрібен код)</small>'); p2.onclick = p2gate; w.append(p2);
   if (STATIONS.every(s => done[s.id])) w.append(el('div', 'fin stk', '🎉 Усі зірки зібрано! Ти молодець!<br><button class="btn" id="again" style="margin-left:1rem">Наступний учень</button>'));
   view(w);
   const a = $('#again'); if (a) a.onclick = startScreen;
@@ -778,6 +778,16 @@ function shell2(title) {
     a.onclick = again; c.onclick = part2Screen; r.append(a, c); g.stage.append(r);
   };
   return g;
+}
+const P2_PASS = '2512';   // код для частини 2 (змінити тут)
+let p2ok = false;
+function p2gate() {
+  if (p2ok) return part2Screen();
+  const w = el('section', 'map', '<h2>🔒 Частина 2. Введи код від учителя</h2><div class="row" style="justify-content:center;align-items:center"><input id="pw" class="stk" inputmode="numeric" autocomplete="off" maxlength="8" style="font-size:2rem;width:9ch;text-align:center;padding:.3em;font-family:Fredoka,Rubik,sans-serif"><button class="btn" id="pwo">Увійти ▶</button></div><p id="pwm" style="text-align:center;font-size:1.3rem;font-weight:800;min-height:2em;margin-top:1rem"></p>');
+  const b = el('button', 'btn', '← До зірок'); b.style.cssText = 'align-self:center;margin-top:.6rem'; b.onclick = mapScreen; w.append(b);
+  view(w);
+  const i = $('#pw', w), go = () => { if (i.value.trim() === P2_PASS) { p2ok = true; part2Screen(); } else { shk(i); $('#pwm', w).textContent = '🙋 Невірний код. Спитай учителя'; i.value = ''; i.focus(); } };
+  $('#pwo', w).onclick = go; i.onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => i.focus(), 200);
 }
 const P2 = [
   { ic: '🧩', t: 'Пазл', g: () => gPuzzle() },
